@@ -116,18 +116,29 @@ themeBtn.addEventListener('click',()=>{
 });
 labelTheme();
 
-/* staggered scroll reveal for Three crafts rows */
-const craftRows=[...document.querySelectorAll('.rows a.craft')];
-if(craftRows.length){
+/* seamless continuous marquee cloning + staggered scroll reveal */
+document.querySelectorAll('.marquee-track').forEach(track=>{
+  if(track.dataset.cloned)return;
+  const clone=[...track.children].map(el=>{
+    const copy=el.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    return copy;
+  });
+  clone.forEach(el=>track.appendChild(el));
+  track.dataset.cloned='1';
+});
+
+const craftBands=[...document.querySelectorAll('.craft-band')];
+if(craftBands.length){
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     const io=new IntersectionObserver(entries=>{
       entries.forEach(en=>{
         if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
       });
-    },{threshold:.15});
-    craftRows.forEach(el=>io.observe(el));
+    },{threshold:.12});
+    craftBands.forEach(el=>io.observe(el));
   } else {
-    craftRows.forEach(el=>el.classList.add('in'));
+    craftBands.forEach(el=>el.classList.add('in'));
   }
 }
 
