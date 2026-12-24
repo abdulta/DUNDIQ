@@ -115,3 +115,42 @@ themeBtn.addEventListener('click',()=>{
   labelTheme();
 });
 labelTheme();
+
+/* staggered scroll reveal for Three crafts rows */
+const craftRows=[...document.querySelectorAll('.rows a.craft')];
+if(craftRows.length){
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.15});
+    craftRows.forEach(el=>io.observe(el));
+  } else {
+    craftRows.forEach(el=>el.classList.add('in'));
+  }
+}
+
+/* hover preview + native modal player for video tiles */
+const videoModal=document.getElementById('videoModal');
+const modalVideo=document.getElementById('modalVideo');
+const modalCaption=document.getElementById('modalCaption');
+document.querySelectorAll('.tile[data-video]').forEach(tile=>{
+  const v=tile.querySelector('video');
+  tile.addEventListener('mouseenter',()=>v?.play().catch(()=>{}));
+  tile.addEventListener('mouseleave',()=>{if(v){v.pause();v.currentTime=0;}});
+  tile.addEventListener('click',e=>{
+    if(!videoModal||!modalVideo)return;
+    e.preventDefault();
+    modalVideo.poster=tile.dataset.poster||'';
+    modalVideo.src=tile.dataset.video;
+    if(modalCaption)modalCaption.textContent=tile.dataset.title||'';
+    videoModal.showModal();
+    modalVideo.play().catch(()=>{});
+  });
+});
+if(videoModal&&modalVideo){
+  videoModal.querySelector('.modal-close')?.addEventListener('click',()=>videoModal.close());
+  videoModal.addEventListener('click',e=>{if(e.target===videoModal)videoModal.close();});
+  videoModal.addEventListener('close',()=>{modalVideo.pause();modalVideo.removeAttribute('src');modalVideo.load();});
+}
