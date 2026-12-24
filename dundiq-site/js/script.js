@@ -115,3 +115,53 @@ themeBtn.addEventListener('click',()=>{
   labelTheme();
 });
 labelTheme();
+
+/* seamless continuous marquee cloning + staggered scroll reveal */
+document.querySelectorAll('.marquee-track').forEach(track=>{
+  if(track.dataset.cloned)return;
+  const clone=[...track.children].map(el=>{
+    const copy=el.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    return copy;
+  });
+  clone.forEach(el=>track.appendChild(el));
+  track.dataset.cloned='1';
+});
+
+const craftBands=[...document.querySelectorAll('.craft-band')];
+if(craftBands.length){
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.12});
+    craftBands.forEach(el=>io.observe(el));
+  } else {
+    craftBands.forEach(el=>el.classList.add('in'));
+  }
+}
+
+/* hover preview + native modal player for video tiles */
+const videoModal=document.getElementById('videoModal');
+const modalVideo=document.getElementById('modalVideo');
+const modalCaption=document.getElementById('modalCaption');
+document.querySelectorAll('.tile[data-video]').forEach(tile=>{
+  const v=tile.querySelector('video');
+  tile.addEventListener('mouseenter',()=>v?.play().catch(()=>{}));
+  tile.addEventListener('mouseleave',()=>{if(v){v.pause();v.currentTime=0;}});
+  tile.addEventListener('click',e=>{
+    if(!videoModal||!modalVideo)return;
+    e.preventDefault();
+    modalVideo.poster=tile.dataset.poster||'';
+    modalVideo.src=tile.dataset.video;
+    if(modalCaption)modalCaption.textContent=tile.dataset.title||'';
+    videoModal.showModal();
+    modalVideo.play().catch(()=>{});
+  });
+});
+if(videoModal&&modalVideo){
+  videoModal.querySelector('.modal-close')?.addEventListener('click',()=>videoModal.close());
+  videoModal.addEventListener('click',e=>{if(e.target===videoModal)videoModal.close();});
+  videoModal.addEventListener('close',()=>{modalVideo.pause();modalVideo.removeAttribute('src');modalVideo.load();});
+}
