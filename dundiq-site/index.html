@@ -49,7 +49,7 @@
         <div class="pane" id="film">
           <div class="sun" id="sun"></div>
           <div class="ground"></div>
-          <video id="reel" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg">
+          <video id="reel" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.png">
             <source src="assets/video/hero.mp4" type="video/mp4">
           </video>
           <div class="rec"><i></i><span id="recLabel">Ad, 24 sec</span></div>
@@ -85,9 +85,39 @@
       <p>Most brands hire a video person, a designer and a developer who never meet. We do all three, so the ad, the app and the site look like they came from the same hand.</p>
     </div>
     <div class="rows">
-      <a href="#contact"><h3>AI video ads</h3><p>Cinematic ads and brand films for food, lifestyle and consumer brands, made with AI video tools and finished by hand.</p></a>
-      <a href="#contact"><h3>UI/UX design</h3><p>Interfaces designed in Figma, from first wireframe to the files a developer can build from.</p></a>
-      <a href="#contact"><h3>Web development</h3><p>Sites written in HTML, CSS and JavaScript, launched on your own domain.</p></a>
+      <a id="ai" class="craft" href="#contact" data-craft="film">
+        <span class="num">01</span>
+        <div class="craft-copy">
+          <h3>AI video ads</h3>
+          <p>Cinematic ads and brand films for food, lifestyle and consumer brands, made with AI video tools and finished by hand.</p>
+        </div>
+        <div class="craft-demo demo-film" aria-hidden="true">
+          <span class="rec-dot"></span><span class="timeline"><i></i></span>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a id="design" class="craft" href="#contact" data-craft="ui">
+        <span class="num">02</span>
+        <div class="craft-copy">
+          <h3>UI/UX design</h3>
+          <p>Interfaces designed in Figma, from first wireframe to the files a developer can build from.</p>
+        </div>
+        <div class="craft-demo demo-ui" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a id="web" class="craft" href="#contact" data-craft="code">
+        <span class="num">03</span>
+        <div class="craft-copy">
+          <h3>Web development</h3>
+          <p>Sites written in HTML, CSS and JavaScript, launched on your own domain.</p>
+        </div>
+        <div class="craft-demo demo-code" aria-hidden="true">
+          <span>&lt;site/&gt;</span><b class="cursor"></b>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </section>
@@ -99,14 +129,57 @@
       <p>A few projects across video, design and the web.</p>
     </div>
     <div class="work">
-      <div class="tile t1"><div class="art"></div><b>Project name</b><small>AI video ad</small></div>
-      <div class="tile t2"><div class="art"></div><b>Project name</b><small>UI/UX design</small></div>
-      <div class="tile t3"><div class="art"></div><b>Project name</b><small>Web development</small></div>
-      <div class="tile t4"><div class="art"></div><b>Project name</b><small>Brand film</small></div>
+      <!-- Video tile: plays muted on hover, opens modal player with sound on click -->
+      <a class="tile t1" href="#work" data-video="assets/video/hero.mp4" data-poster="assets/video/hero-poster.png" data-title="Food brand ad">
+        <div class="art media">
+          <video muted loop playsinline preload="metadata" poster="assets/video/hero-poster.png">
+            <source src="assets/video/hero.mp4" type="video/mp4">
+          </video>
+          <span class="play-badge">▶ Watch</span>
+        </div>
+        <b>Food brand ad</b><small>AI video ad</small>
+      </a>
+
+      <!-- UI/UX tile: blurred-backdrop framing + hover crossfade to second screen -->
+      <a class="tile t2" href="#contact" aria-label="BeautyBound UI/UX design case study">
+        <div class="art media ui-frame">
+          <img class="bg" src="assets/interface/screen-2.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="fg main" src="assets/interface/screen-2.png" alt="BeautyBound mobile app welcome screen" loading="lazy">
+          <img class="fg alt" src="assets/interface/screen-3.png" alt="BeautyBound progress comparison screen" loading="lazy">
+          <span class="hover-hint">Hover to preview</span>
+        </div>
+        <b>BeautyBound</b><small>UI/UX design</small>
+      </a>
+
+      <!-- Website tile: mini browser header + live-site preview -->
+      <a class="tile t3" href="#contact" aria-label="FoodeiBlog web development project">
+        <div class="art media web-frame">
+          <div class="browser-bar"><i></i><i></i><i></i><span>foodeiblog</span></div>
+          <div class="web-shot">
+            <img src="assets/interface/screen-1.png" alt="FoodeiBlog editorial website design" loading="lazy">
+          </div>
+        </div>
+        <b>FoodeiBlog</b><small>Web development</small>
+      </a>
+
+      <!-- Swap this card with another video, UI/UX, or website tile anytime -->
+      <a class="tile t4 next-slot" href="#contact">
+        <div class="art media next-card">
+          <span class="plus" aria-hidden="true">+</span>
+          <strong>Next project</strong>
+          <span>Got a brand film, app or website in mind?</span>
+        </div>
+        <b>Your brand here</b><small>Brand film &middot; UI/UX &middot; Web</small>
+      </a>
     </div>
-    <p class="note">Placeholder artwork. Replace each tile with a real video still or screenshot.</p>
   </div>
 </section>
+
+<dialog id="videoModal" class="video-modal" aria-label="Video preview">
+  <button type="button" class="modal-close" aria-label="Close video">&times;</button>
+  <video id="modalVideo" controls playsinline></video>
+  <p id="modalCaption" class="modal-caption"></p>
+</dialog>
 
 <section id="process">
   <div class="wrap">
