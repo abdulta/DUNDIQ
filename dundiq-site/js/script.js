@@ -116,30 +116,149 @@ themeBtn.addEventListener('click',()=>{
 });
 labelTheme();
 
-/* seamless continuous marquee cloning + staggered scroll reveal */
-document.querySelectorAll('.marquee-track').forEach(track=>{
-  if(track.dataset.cloned)return;
-  const clone=[...track.children].map(el=>{
-    const copy=el.cloneNode(true);
-    copy.setAttribute('aria-hidden','true');
-    return copy;
-  });
-  clone.forEach(el=>track.appendChild(el));
-  track.dataset.cloned='1';
-});
-
-const craftBands=[...document.querySelectorAll('.craft-band')];
-if(craftBands.length){
+/* scroll reveal for Three crafts cards */
+const craftCards=[...document.querySelectorAll('.craft-card')];
+if(craftCards.length){
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     const io=new IntersectionObserver(entries=>{
       entries.forEach(en=>{
         if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
       });
     },{threshold:.12});
-    craftBands.forEach(el=>io.observe(el));
+    craftCards.forEach(el=>io.observe(el));
   } else {
-    craftBands.forEach(el=>el.classList.add('in'));
+    craftCards.forEach(el=>el.classList.add('in'));
   }
+}
+
+/* 3-second auto-swiping work thumbnail carousels */
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.reel-carousel').forEach(carousel=>{
+  const slides=[...carousel.querySelectorAll('.reel-slide')];
+  const progressWrap=carousel.querySelector('.reel-progress');
+  const interval=+(carousel.dataset.interval||3000);
+  const offset=+(carousel.dataset.offset||0);
+  if(slides.length<2)return;
+
+  carousel.style.setProperty('--slide-ms',interval+'ms');
+  let index=0;
+  let timer=null;
+  let paused=false;
+  let startX=0;
+
+  /* Build clickable segmented progress bars */
+  const bars=slides.map((_,i)=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='reel-bar';
+    btn.setAttribute('aria-label','Show slide '+(i+1));
+    btn.innerHTML='<i></i>';
+    btn.addEventListener('click',e=>{
+      e.preventDefault();e.stopPropagation();
+      goTo(i);
+      restartTimer();
+    });
+    progressWrap?.appendChild(btn);
+    return btn;
+  });
+
+  function updateBars(){
+    bars.forEach((b,i)=>{
+      b.classList.remove('is-active','is-done');
+      void b.offsetWidth; /* restart fill animation cleanly */
+      if(i<index)b.classList.add('is-done');
+      else if(i===index)b.classList.add('is-active');
+    });
+  }
+
+  function goTo(next){
+    if(next===index)return;
+    const prev=index;
+    index=(next+slides.length)%slides.length;
+    slides.forEach((s,i)=>{
+      s.classList.remove('is-prev','is-active','is-instant');
+      if(i===prev)s.classList.add('is-prev');
+      else if(i===index)s.classList.add('is-active');
+      else{s.classList.add('is-instant');}
+    });
+    updateBars();
+  }
+
+  function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
+  function restartTimer(){
+    stopTimer();
+    if(reduceMotion||paused)return;
+    timer=setInterval(()=>goTo(index+1),interval);
+  }
+
+  updateBars();
+  if(!reduceMotion){
+    setTimeout(()=>restartTimer(),offset);
+  }
+
+  carousel.addEventListener('mouseenter',()=>{paused=true;carousel.classList.add('is-paused');stopTimer();});
+  carousel.addEventListener('mouseleave',()=>{paused=false;carousel.classList.remove('is-paused');restartTimer();});
+  carousel.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;},{passive:true});
+  carousel.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-startX;
+    if(Math.abs(dx)>36){
+      goTo(dx<0?index+1:index-1);
+      restartTimer();
+    }
+  },{passive:true});
+});
+
+/* bidirectional scroll-scrubbed reading highlight */
+const readEls=[...document.querySelectorAll('.scroll-read')].map(el=>{
+  const text=el.textContent.trim();
+  const words=text.split(/\s+/);
+  el.textContent='';
+  const spans=words.map((w,i)=>{
+    const span=document.createElement('span');
+    span.className='rw';
+    span.textContent=w;
+    el.appendChild(span);
+    if(i<words.length-1)el.appendChild(document.createTextNode(' '));
+    return span;
+  });
+  return {el,spans};
+});
+
+function updateScrollRead(){
+  const vh=window.innerHeight||800;
+  const startY=vh*0.94;
+  const endY=vh*0.60;
+  readEls.forEach(({el,spans})=>{
+    const r=el.getBoundingClientRect();
+    const total=spans.length;
+    if(reduceMotion){
+      spans.forEach(s=>{s.classList.add('read');s.classList.remove('reading');});
+      return;
+    }
+    const progress=Math.max(0,Math.min(1,(startY-r.top)/(startY-endY+r.height*0.25)));
+    if(progress>=0.98){
+      spans.forEach(s=>{s.classList.add('read');s.classList.remove('reading');});
+      return;
+    }
+    const activeCount=Math.floor(progress*(total+0.99));
+    spans.forEach((s,i)=>{
+      if(i<activeCount-1){s.classList.add('read');s.classList.remove('reading');}
+      else if(i===activeCount-1){s.classList.add('reading');s.classList.remove('read');}
+      else{s.classList.remove('read','reading');}
+    });
+  });
+}
+if(readEls.length){
+  let readTick=false;
+  const onScrollRead=()=>{
+    if(!readTick){
+      readTick=true;
+      requestAnimationFrame(()=>{updateScrollRead();readTick=false;});
+    }
+  };
+  window.addEventListener('scroll',onScrollRead,{passive:true});
+  window.addEventListener('resize',onScrollRead,{passive:true});
+  updateScrollRead();
 }
 
 /* hover preview + native modal player for video tiles */
