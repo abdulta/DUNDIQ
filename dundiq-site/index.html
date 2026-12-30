@@ -91,19 +91,23 @@
         <div class="reel-carousel" data-interval="3000" data-offset="0" aria-label="AI video ad thumbnails">
           <span class="craft-badge">01 &middot; Video</span>
           <div class="reel-track">
-            <figure class="reel-slide is-active">
-              <img src="assets/video/thumb-1.jpg" alt="Shawarma Kitchen AI ad — mobile ordering scene" loading="lazy">
-            </figure>
-            <figure class="reel-slide">
-              <img src="assets/video/thumb-2.jpg" alt="Shawarma Kitchen AI ad — doorstep delivery scene" loading="lazy">
-            </figure>
-            <figure class="reel-slide">
-              <img src="assets/video/hero-poster.png" alt="Shawarma Kitchen AI ad — tasting scene" loading="lazy">
-            </figure>
-            <figure class="reel-slide">
-              <img src="assets/video/thumb-4.jpg" alt="Shawarma Kitchen brand end card" loading="lazy">
-            </figure>
-          </div>
+  <figure class="reel-slide is-active">
+    <img src="assets/video/thumb-1.jpg" alt="Biblical series, AI film still" loading="lazy">
+    <figcaption class="reel-cap">Biblical series</figcaption>
+  </figure>
+  <figure class="reel-slide">
+    <img src="assets/video/thumb-2.jpg" alt="AI movie series, AI film still" loading="lazy">
+    <figcaption class="reel-cap">AI movie series</figcaption>
+  </figure>
+  <figure class="reel-slide">
+    <img src="assets/video/thumb-3.jpg" alt="Christmas music video, AI scene" loading="lazy">
+    <figcaption class="reel-cap">Christmas music video</figcaption>
+  </figure>
+  <figure class="reel-slide">
+    <img src="assets/video/thumb-4.jpg" alt="Shawarma Kitchen ad" loading="lazy">
+    <figcaption class="reel-cap">Shawarma Kitchen ads</figcaption>
+  </figure>
+</div>
           <div class="reel-progress" aria-label="Slide controls"></div>
         </div>
         <a class="craft-body" href="#contact">
@@ -180,48 +184,46 @@
       <p class="scroll-read">A few projects across video, design and the web.</p>
     </div>
     <div class="work">
-      <!-- Video tile: plays muted on hover, opens modal player with sound on click -->
-      <a class="tile t1" href="#work" data-video="assets/video/hero-web.mp4" data-poster="assets/video/hero-poster.png" data-title="Shawarma Kitchen">
-        <div class="art media">
-          <video muted loop playsinline preload="metadata" poster="assets/video/hero-poster.png">
-            <source src="assets/video/hero-web.mp4" type="video/mp4">
-          </video>
-          <span class="play-badge">▶ Watch</span>
-        </div>
-        <b>Shawarma Kitchen</b><small>AI video ad</small>
-      </a>
 
-      <!-- UI/UX tile: blurred-backdrop framing + hover crossfade to second screen -->
-      <a class="tile t2" href="#contact" aria-label="BeautyBound UI/UX design case study">
-        <div class="art media ui-frame">
-          <img class="bg" src="assets/interface/screen-2.png" alt="" aria-hidden="true" loading="lazy">
-          <img class="fg main" src="assets/interface/screen-2.png" alt="BeautyBound mobile app welcome screen" loading="lazy">
-          <img class="fg alt" src="assets/interface/screen-3.png" alt="BeautyBound progress comparison screen" loading="lazy">
-          <span class="hover-hint">Hover to preview</span>
-        </div>
-        <b>BeautyBound</b><small>UI/UX design</small>
-      </a>
-
-      <!-- Website tile: mini browser header + live-site preview -->
-      <a class="tile t3" href="#contact" aria-label="FoodeiBlog web development project">
-        <div class="art media web-frame">
-          <div class="browser-bar"><i></i><i></i><i></i><span>foodeiblog</span></div>
-          <div class="web-shot">
-            <img src="assets/work/web-overview.jpg" alt="FoodeiBlog editorial website design" loading="lazy">
+      <div class="work-item">
+        <a class="tile t1" href="#work" data-video="assets/video/hero-web.mp4" data-poster="assets/video/hero-poster.png" data-title="Shawarma Kitchen">
+          <div class="art media">
+            <video muted loop playsinline preload="metadata" poster="assets/video/hero-poster.png">
+              <source src="assets/video/hero-web.mp4" type="video/mp4">
+            </video>
+            <span class="play-badge">▶ Watch</span>
           </div>
-        </div>
-        <b>FoodeiBlog</b><small>Web development</small>
-      </a>
+          <b>Shawarma Kitchen</b><small>AI video ad</small>
+        </a>
+        <a class="all-btn" href="ai-video.html" aria-label="See all AI video projects">All projects <span aria-hidden="true">→</span></a>
+      </div>
 
-      <!-- Swap this card with another video, UI/UX, or website tile anytime -->
-      <a class="tile t4 next-slot" href="#contact">
-        <div class="art media next-card">
-          <span class="plus" aria-hidden="true">+</span>
-          <strong>Next project</strong>
-          <span>Got a brand film, app or website in mind?</span>
-        </div>
-        <b>Your brand here</b><small>Brand film &middot; UI/UX &middot; Web</small>
-      </a>
+      <div class="work-item">
+        <a class="tile t2" href="ui-ux.html" aria-label="BeautyBound UI/UX design case study">
+          <div class="art media ui-frame">
+            <img class="bg" src="assets/interface/screen-2.png" alt="" aria-hidden="true" loading="lazy">
+            <img class="fg main" src="assets/interface/screen-2.png" alt="BeautyBound mobile app welcome screen" loading="lazy">
+            <img class="fg alt" src="assets/interface/screen-3.png" alt="BeautyBound progress comparison screen" loading="lazy">
+            <span class="hover-hint">Hover to preview</span>
+          </div>
+          <b>BeautyBound</b><small>UI/UX design</small>
+        </a>
+        <a class="all-btn" href="ui-ux.html" aria-label="See all UI/UX projects">All projects <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="work-item wide">
+        <a class="tile t3" href="websites.html" aria-label="FoodeiBlog web development project">
+          <div class="art media web-frame">
+            <div class="browser-bar"><i></i><i></i><i></i><span>foodeiblog</span></div>
+            <div class="web-shot">
+              <img src="assets/work/web-overview.jpg" alt="FoodeiBlog editorial website design" loading="lazy">
+            </div>
+          </div>
+          <b>FoodeiBlog</b><small>Web development</small>
+        </a>
+        <a class="all-btn" href="websites.html" aria-label="See all websites">All projects <span aria-hidden="true">→</span></a>
+      </div>
+
     </div>
   </div>
 </section>
@@ -248,15 +250,42 @@
 </section>
 
 <section>
-  <div class="wrap proof">
-    <div class="big">124K</div>
-    <div>
-      <p class="scroll-read">Views on a single reel from Mr &amp; Mrs Baldguy, our animated couple. It is our own test ground for characters, motion and audience.</p>
-      <div class="row">
-        <a class="btn ghost" href="#">Instagram</a>
-        <a class="btn ghost" href="#">Facebook</a>
-        <a class="btn ghost" href="#">TikTok</a>
+ <section id="meet">
+  <div class="wrap mb">
+    <h2 class="mb-title">Meet our AI couple, <em>Mr &amp; Mrs Baldguy.</em></h2>
+
+    <div class="mb-top">
+      <div class="mb-copy">
+        <p class="scroll-read">They are AI characters we created at Dundiq. We make content around them and post it, and they can run ads for your business too, so your brand gets a face people already know and follow.</p>
+        <div class="row">
+          <a class="btn" href="#contact">Put them in your ad</a>
+        </div>
+        <div class="row mb-follow">
+          <span>Follow them</span>
+          <a class="btn ghost" href="#">Facebook</a>
+          <a class="btn ghost" href="#">Instagram</a>
+          <a class="btn ghost" href="#">TikTok</a>
+        </div>
       </div>
+      <ul class="mb-stats">
+        <li><strong>1K+</strong><span>followers on Facebook</span></li>
+        <li><strong>100K+</strong><span>views in 30 days</span></li>
+      </ul>
+    </div>
+
+    <div class="mb-photos">
+      <figure class="mb-ph">
+        <img src="assets/baldguy/mr-baldguy.jpg" alt="Mr Baldguy, an AI character" loading="lazy">
+        <figcaption>Mr Baldguy</figcaption>
+      </figure>
+      <figure class="mb-ph mb-duo">
+        <img src="assets/baldguy/together.jpg" alt="Mr and Mrs Baldguy together" loading="lazy">
+        <figcaption>Together</figcaption>
+      </figure>
+      <figure class="mb-ph">
+        <img src="assets/baldguy/mrs-baldguy.jpg" alt="Mrs Baldguy, an AI character" loading="lazy">
+        <figcaption>Mrs Baldguy</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -275,6 +304,7 @@
 </section>
 
 <script src="js/script.js"></script>
+<script src="js/wave.js"></script>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Services" aria-hidden="true">
   <div class="ov-top">
     <span class="ov-brand">Dundiq</span>
